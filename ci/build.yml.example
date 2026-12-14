@@ -1,0 +1,20 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 用内置示例构建四套演示
+        run: node scripts/build.cjs references/example.json output all
+      - name: 核对产物
+        run: |
+          ls -l output
+          test "$(find output -name '*.html' | wc -l)" -ge 5

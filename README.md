@@ -21,7 +21,7 @@
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/<owner>/html-ppt-generator.git ~/.agents/skills/html-ppt-generator
+git clone https://github.com/275593469/html-ppt-generator.git ~/.agents/skills/html-ppt-generator
 ```
 
 只要某一个客户端用（按需选其一，或做成软链）：
@@ -100,6 +100,18 @@ GIF 另需支持 `palettegen` / `paletteuse` 的 FFmpeg（可选 Gifsicle 压缩
 └── scripts/
     ├── build.cjs             # 按风格把 deck.json 渲染成离线 HTML
     └── export.cjs            # 截帧校验，导出 PNG / PDF / PPTX / GIF
+```
+
+另附 `ci/build.yml.example`：GitHub Actions 构建自检，复制到 `.github/workflows/build.yml` 即启用。
+
+## 构建自检
+
+`ci/build.yml.example` 是 GitHub Actions 的构建自检：用内置示例跑 `all`，再核对产物数量。启用时复制到 `.github/workflows/build.yml` 再提交。这一步用网页编辑器做最省事——直接 push 该路径需要 token 带 `workflow` 权限，否则 GitHub 会拒绝。
+
+本机也可以直接用一行命令自查，不需要 CI：
+
+```bash
+node "$S/scripts/build.cjs" "$S/references/example.json" /tmp/ppt-check all && ls /tmp/ppt-check
 ```
 
 ## 环境要求
