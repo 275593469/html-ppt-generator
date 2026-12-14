@@ -1,0 +1,67 @@
+<style>
+.b{background:#f6f5fa;color:#211935;--mint:#c8f7da;--lilac:#e2d9ff;--violet:#6439d7;--night:#261f3e}
+.b .grid{position:absolute;inset:61px 76px 83px;display:grid;gap:24px;grid-template-columns:repeat(12,1fr);grid-template-rows:571px 1fr}
+.tile{border-radius:49px;overflow:hidden;position:relative;background:white;padding:48px;grid-column:span 4}
+.tile.lilac{background:var(--lilac)}
+.tile.mint{background:var(--mint)}
+.tile.dark{background:var(--night);color:#fff}
+.tile.purple{background:var(--violet);color:#fff}
+.b1 .title{grid-column:span 7;padding:66px}
+.b .photo{grid-column:span 5;background:var(--mint);padding:0}
+.b .photo img{display:block;width:100%;height:100%;object-fit:cover}
+.b h1{font-size:122px;letter-spacing:-.065em;line-height:1.09;margin-top:52px}
+.b .en{font-size:21px;letter-spacing:.12em}
+.b .title p{font-size:35px;margin-top:40px}
+.b .tile h3{font-size:43px;letter-spacing:-.04em}
+.b1 .tile svg{position:absolute;bottom:20px;right:25px;width:69%;height:195px;overflow:visible}
+.b .tile small{position:absolute;top:52px;right:50px;font:500 25px Menlo,monospace}
+.b2 .grid{grid-template-rows:1fr 1fr}
+.b2 .question{grid-column:span 6;grid-row:span 2;padding:69px}
+.b2 .question h2{font-size:91px;letter-spacing:-.055em;line-height:1.23;margin-top:54px}
+.b2 .question b{color:var(--violet)}
+.b2 .button{position:absolute;bottom:96px;left:90px;width:610px;height:168px;line-height:168px;font-size:61px;font-weight:600;text-align:center;border-radius:50px;background:#704be5;box-shadow:0 19px #4e2daf,0 32px 28px #5929a739,inset 0 6px 10px #ffffff57;color:white}
+.b2 .cursor{position:absolute;bottom:34px;right:140px;width:133px;filter:drop-shadow(0 11px 12px #0002)}
+.b2 .metric{grid-column:span 3}
+.b2 .value{font:600 200px/1.1 "Helvetica Neue",Arial;letter-spacing:-.07em;position:absolute;bottom:38px}
+.b2 .value span{font:500 45px "PingFang SC";letter-spacing:0;margin-left:22px}
+.b2 .explain{grid-column:span 6;padding:60px}
+.b2 .explain p{font-size:42px;line-height:1.5;margin-top:55px}
+.b2 .explain strong{color:#b7f5d2}
+.b3 .grid{grid-template-rows:270px 1fr}
+.b3 .top{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;padding:0 73px}
+.b3 h2{font-size:88px;letter-spacing:-.045em}
+.b3 .tile p{font-size:34px;line-height:1.6;margin-top:23px}
+.b3 .shape{height:320px;display:grid;place-items:center;margin-bottom:23px}
+.b3 .shape svg{width:240px}
+</style>
+<section class="b b1">
+  <div class="grid">
+    <article class="tile title lilac"><div class="en">{{label}}</div><h1>{{title.0}}<br>{{title.1}}</h1><p>{{subtitle}}</p></article>
+    <div class="tile photo"><img src="{{image}}" alt=""></div>
+    <article class="tile dark"><small>01</small><h3>{{tags.0}}</h3>
+      <svg viewBox="0 0 360 190" fill="none" stroke="#bdffda" stroke-width="9">@rings</svg></article>
+    <article class="tile mint"><small>02</small><h3>{{tags.1}}</h3>
+      <svg viewBox="0 0 360 190" fill="#248966">@bars</svg></article>
+    <article class="tile purple"><small>03</small><h3>{{tags.2}}</h3>
+      <svg viewBox="0 0 360 190" stroke="#ece2ff" stroke-width="4" fill="none">@waves</svg></article>
+  </div>
+</section>
+<section class="b b2">
+  <div class="grid">
+    <article class="tile question lilac"><div class="en">{{label}}</div><h2>{{title.0}}<br><b>{{title.1}}</b></h2>
+      <div class="button">{{action}}</div>
+      <svg class="cursor" viewBox="0 0 100 110"><path d="M8 7L90 55L57 62L77 94L56 104L38 71L13 94Z" fill="#211935" stroke="white" stroke-width="6" stroke-linejoin="round"/></svg>
+    </article>
+    <article class="tile purple metric"><h3>{{metrics.0.0}}</h3><div class="value">{{metrics.0.1}}<span>{{metrics.0.2}}</span></div></article>
+    <article class="tile mint metric"><h3>{{metrics.1.0}}</h3><div class="value">{{metrics.1.1}}<span>{{metrics.1.2}}</span></div></article>
+    <article class="tile dark explain"><div class="en">{{note}}</div><p>{{message}}</p></article>
+  </div>
+</section>
+<section class="b b3">
+  <div class="grid">
+    <article class="tile top dark"><h2>{{title.0}}{{title.1}}</h2><div class="en">{{label}}</div></article>
+    <article class="tile mint"><small>01</small><div class="shape"><svg viewBox="0 0 240 240" fill="#279870">@flower</svg></div><h3>{{items.0.0}}</h3><p>{{items.0.1}}</p></article>
+    <article class="tile lilac"><small>02</small><div class="shape"><svg viewBox="0 0 240 240">@stack</svg></div><h3>{{items.1.0}}</h3><p>{{items.1.1}}</p></article>
+    <article class="tile purple"><small>03</small><div class="shape"><svg viewBox="0 0 240 240" fill="none" stroke="#d2ffe2" stroke-width="6">@orbit</svg></div><h3>{{items.2.0}}</h3><p>{{items.2.1}}</p></article>
+  </div>
+</section>

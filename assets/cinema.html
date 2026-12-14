@@ -1,0 +1,35 @@
+<style>
+.c{background:#050505;color:#fff9ed;font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+.c img{transform-origin:75% 65%}
+.c1 .en{position:absolute;top:299px;left:162px;letter-spacing:.46em;color:#e8cfa9;font-weight:400}
+.c1 h1{position:absolute;left:151px;top:374px;font-weight:500;font-size:115px;letter-spacing:.13em;line-height:1.42}
+.c1 p{position:absolute;top:773px;left:162px;color:#ede3d5;font-size:33px;letter-spacing:.25em}
+.c2{background:radial-gradient(ellipse 67% 25% at 50% 68%,#302317 0%,#0f0d0a 56%,#040404)}
+.c2 h2,.c2 p{position:absolute;width:100%;text-align:center;top:302px;font-size:81px;font-weight:400;letter-spacing:.12em}
+.c2 p{top:202px;font-size:38px;color:#e5c292;letter-spacing:.23em}
+.c3::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070605a0 0%,#07060580 42%,transparent 68%)}
+.c3 h2{position:absolute;top:222px;left:145px;font-size:80px;font-weight:500;letter-spacing:.06em}
+.c3 .list{position:absolute;top:429px;left:151px}
+.c3 p{font-size:35px;line-height:3.2;letter-spacing:.03em}
+.c3 b{font-weight:500;color:#f5ce97;margin-right:50px;letter-spacing:.09em}
+</style>
+<section class="c c1">
+  <img class="bg" src="{{image}}" alt=""><canvas></canvas>
+  <div class="en">{{label}}</div>
+  <h1>{{title.0}}<br>{{title.1}}</h1>
+  <p>{{subtitle}}</p>
+</section>
+<section class="c c2">
+  <canvas></canvas>
+  <p>{{title.0}}</p>
+  <h2>{{title.1}}</h2>
+</section>
+<section class="c c3">
+  <img class="bg" src="{{image}}" alt=""><canvas></canvas>
+  <h2>{{title.0}}{{title.1}}</h2>
+  <div class="list">
+    <p><b>{{items.0.0}}</b>{{items.0.1}}</p>
+    <p><b>{{items.1.0}}</b>{{items.1.1}}</p>
+    <p><b>{{items.2.0}}</b>{{items.2.1}}</p>
+  </div>
+</section>

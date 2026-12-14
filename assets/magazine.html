@@ -1,0 +1,55 @@
+<style>
+.m{background:#f4f0e7;color:#141311;--red:#e5421b}
+.m .top{position:absolute;top:63px;left:100px;display:flex;align-items:center;gap:23px;font-size:24px;letter-spacing:.08em}
+.mark{width:53px;height:46px;background:repeating-linear-gradient(90deg,var(--red) 0 12px,transparent 12px 19px);transform:skew(-19deg);margin-left:6px}
+.m h1{position:absolute;top:286px;left:91px;font:bold 128px/1.13 "Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.065em}
+.m h1 b{color:var(--red);font-weight:inherit}
+.m .sub{position:absolute;top:651px;left:100px;font:500 40px/1.5 "Songti SC",serif;letter-spacing:.06em}
+.m .foot{position:absolute;bottom:81px;left:100px;display:flex;align-items:center;gap:24px;font-size:20px}
+.m .rule{height:2px;width:170px;background:currentColor;transform-origin:left}
+.m2{background:#e5441c;color:#151411}
+.m2 .mark{--red:#171614}
+.m2 h2{position:absolute;left:96px;top:319px;font-size:102px;letter-spacing:-.062em;line-height:1.28}
+.m2 h2 em{font-style:normal;color:#fff8e9}
+.m2 p{position:absolute;top:658px;left:101px;font-size:36px}
+.ticket{box-shadow:0 17px 50px #250f092b;position:absolute;left:1130px;top:162px;width:555px;height:725px;background:#f5f1e7;color:#151411;padding:55px;transform:rotate(9deg)}
+.ticket.back{transform:translate(-78px,57px) rotate(-8deg);background:#e6dece}
+.ticket .id{font:600 101px/1.7 "Helvetica Neue",Arial;letter-spacing:-.07em}
+.ticket hr{margin:10px -55px 40px;border:0;border-top:4px dashed #aaa397}
+.ticket strong{font-size:50px;display:block;line-height:1.6}
+.ticket small{font-size:29px}
+.ticket .barcode{height:87px;margin:69px 0 20px;background:repeating-linear-gradient(90deg,#171616 0 3px,transparent 3px 9px,#171616 9px 18px,transparent 18px 22px,#171616 22px 25px,transparent 25px 31px,#171616 31px 37px,transparent 37px 40px)}
+.m3 h2{position:absolute;left:90px;top:268px;font-size:116px;line-height:1.18;letter-spacing:-.055em}
+.m3 h2 b{color:var(--red)}
+.m3 .rows{position:absolute;left:820px;right:104px;top:237px}
+.m3 article{display:grid;grid-template-columns:140px 1fr;border-top:2px solid;height:213px;padding:35px 0}
+.m3 article:last-child{border-bottom:2px solid}
+.m3 article>span{color:var(--red);font:italic 70px/1 Georgia}
+.m3 h3{font-size:47px;letter-spacing:-.03em}
+.m3 p{font-size:31px;margin-top:14px}
+</style>
+<section class="m m1">
+  <img class="bg" src="{{image}}" alt=""><canvas></canvas>
+  <div class="top en"><i class="mark"></i>{{label}}</div>
+  <h1><span class="reveal"><span>{{title.0}}</span></span><span class="reveal"><span>{{title.1}}<b>.</b></span></span></h1>
+  <p class="sub">{{subtitle}}</p>
+  <div class="foot en">{{brand}}<i class="rule"></i>{{counter}}</div>
+</section>
+<section class="m m2">
+  <div class="top en"><i class="mark"></i>{{label}}</div>
+  <h2><span class="reveal"><span>{{title.0}}</span></span><span class="reveal"><span><em>{{title.1}}</em></span></span></h2>
+  <p class="sub2">{{message}}</p>
+  <div class="ticket back"><div class="en">{{ticket.0}}</div><div class="id">{{ticket.1}}</div></div>
+  <div class="ticket"><div class="en">{{ticket.0}}</div><div class="id">{{ticket.1}}</div><hr><strong>{{ticket.2}}</strong><small>{{ticket.3}}</small><div class="barcode"></div><div class="en">{{ticket.4}}</div></div>
+  <div class="foot en">{{brand}}<i class="rule"></i>{{counter}}</div>
+</section>
+<section class="m m3">
+  <div class="top en"><i class="mark"></i>{{label}}</div>
+  <h2><span class="reveal"><span>{{title.0}}</span></span><span class="reveal"><span><b>{{title.1}}</b></span></span></h2>
+  <div class="rows">
+    <article><span>01</span><div><h3>{{items.0.0}}</h3><p>{{items.0.1}}</p></div></article>
+    <article><span>02</span><div><h3>{{items.1.0}}</h3><p>{{items.1.1}}</p></div></article>
+    <article><span>03</span><div><h3>{{items.2.0}}</h3><p>{{items.2.1}}</p></div></article>
+  </div>
+  <div class="foot en">{{brand}}<i class="rule"></i>{{counter}}</div>
+</section>

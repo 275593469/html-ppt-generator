@@ -1,0 +1,4 @@
+interface:
+  display_name: "电影感 HTML 演示"
+  short_description: "从主题或文稿生成四种风格的离线 HTML 演示，可导出 GIF、PDF 和图片型 PPTX"
+  default_prompt: "用 $html-ppt-generator 把这份材料做成一套电影感的 HTML 演示，支持自动播放和手动翻页。"

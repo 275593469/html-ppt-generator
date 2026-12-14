@@ -1,0 +1,64 @@
+<style>
+.t{background:radial-gradient(ellipse 80% 90% at 50% 110%,#083b82,#020815 80%);color:#f7fbff}
+.t1{background:#010410}
+.t1 img{transform-origin:72% 43%}
+.t .label{color:#7cdfff;font:500 23px/1.2 Menlo,monospace;letter-spacing:.2em}
+.t1 .label{position:absolute;top:282px;left:117px}
+.t h1{position:absolute;top:362px;left:110px;letter-spacing:-.055em;font-size:115px;line-height:1.18}
+.t h1 span:last-child,.t h2 b,.t3 article span{background:linear-gradient(113deg,#fafcff 8%,#9beeff 45%,#458eff 100%);background-clip:text;color:transparent}
+.t h1 span{display:block}
+.t1 p{position:absolute;top:710px;left:117px;letter-spacing:.06em;font-size:35px;color:#cad4e7}
+.t .stamp{position:absolute;left:117px;bottom:84px;font:500 21px Menlo,monospace;color:#a5bbd0;letter-spacing:.12em}
+.t2,.t3{text-align:center}
+.t2 .label,.t3 .label{margin-top:133px}
+.t h2{font-size:90px;letter-spacing:-.04em;margin:36px 0 0}
+.t2 svg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1}
+.t2 .node{position:absolute;left:180px;text-align:left;font-size:40px}
+.t2 .node small{display:block;margin-top:14px;font:26px Menlo,monospace;color:#84cdff}
+.t2 .node.right{left:1450px;top:586px}
+.t2 .gate{position:absolute;left:840px;width:240px;top:576px;text-align:center;font-size:39px;line-height:1.4}
+.t2 .gate small{display:block;margin-top:10px;font-size:26px;color:#8be0ff}
+.t3 .caps{display:flex;justify-content:center;gap:130px;margin-top:127px}
+.t3 article{width:430px}
+.t3 article span{font:200 106px/1.1 "Helvetica Neue",Arial}
+.t3 h3{margin:28px auto 18px;font-size:47px;font-weight:600}
+.t3 p{color:#c2d4ed;font-size:32px;line-height:1.6}
+</style>
+<section class="t t1">
+  <img class="bg" src="{{image}}" alt=""><canvas></canvas>
+  <div class="label">{{label}}</div>
+  <h1><span>{{title.0}}</span><span>{{title.1}}</span></h1>
+  <p>{{subtitle}}</p>
+  <div class="stamp">{{counter}}</div>
+</section>
+<section class="t t2">
+  <div class="label">{{label}}</div>
+  <h2>{{title.0}}<b>{{title.1}}</b></h2>
+  <svg viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs>
+      <radialGradient id="blue{{index}}"><stop stop-color="#168ffe" stop-opacity=".48"/><stop offset="1" stop-color="#00132e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="glow{{index}}"><stop stop-color="#4a82ff"/><stop offset=".5" stop-color="#a2faff"/><stop offset="1" stop-color="#4388ff"/></linearGradient>
+    </defs>
+    <g stroke="url(#glow{{index}})" stroke-width="3" fill="none">
+      <path d="M465 485 C715 485 640 636 810 636"/><path d="M465 787 C715 787 640 636 810 636"/><path d="M1110 636H1400" stroke="#84cdff"/>
+      <circle cx="960" cy="636" r="330" fill="url(#blue{{index}})" stroke="none"/>
+      <circle cx="960" cy="636" r="150"/><circle cx="960" cy="636" r="165" stroke-dasharray="2 10"/>
+    </g>
+  </svg>
+  <canvas></canvas>
+  <div class="node" style="top:435px">{{flow.0.0}}<small>{{flow.0.1}}</small></div>
+  <div class="node" style="top:737px">{{flow.1.0}}<small>{{flow.1.1}}</small></div>
+  <div class="gate">{{flow.2.0}}<small>{{flow.2.1}}</small></div>
+  <div class="node right">{{flow.3.0}}<small>{{flow.3.1}}</small></div>
+  <div class="stamp">{{counter}}</div>
+</section>
+<section class="t t3">
+  <canvas></canvas><div class="label">{{label}}</div>
+  <h2>{{title.0}}<b>{{title.1}}</b></h2>
+  <div class="caps">
+    <article><span>01</span><h3>{{items.0.0}}</h3><p>{{items.0.1}}</p></article>
+    <article><span>02</span><h3>{{items.1.0}}</h3><p>{{items.1.1}}</p></article>
+    <article><span>03</span><h3>{{items.2.0}}</h3><p>{{items.2.1}}</p></article>
+  </div>
+  <div class="stamp">{{counter}}</div>
+</section>

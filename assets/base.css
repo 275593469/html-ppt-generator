@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{background:#08090b;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:white;overflow:hidden;-webkit-font-smoothing:antialiased}
+#screen{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--fit,.5));isolation:isolate;touch-action:manipulation}
+section{position:absolute;inset:0;overflow:hidden;display:none;isolation:isolate}
+section.on,section.old{display:block}
+section.old{z-index:-1;pointer-events:none}
+section.on{z-index:1}
+.bg,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-2}
+canvas{z-index:-1}
+.en{font:600 22px/1.3 "Helvetica Neue",Arial,sans-serif;letter-spacing:.15em}
+.num{font-family:"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.reveal{display:block;overflow:hidden;padding:0 10px .09em;margin:0 -10px -.09em}
+.reveal>span{display:block}
+footer{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;padding:5px;gap:2px;white-space:nowrap;background:#15161aef;border:1px solid #ffffff26;border-radius:14px;box-shadow:0 6px 32px #0002;transition:opacity .32s,transform .32s}
+.idle footer:not(:focus-within){opacity:0;transform:translate(-50%,12px);pointer-events:none}
+button{font:500 13px/1 "PingFang SC",sans-serif;background:none;border:0;border-radius:9px;color:#dedfe2;height:36px;min-width:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 9px;gap:7px}
+button:hover{background:#ffffff24;color:#fff}
+button:focus-visible{outline:2px solid #5dd9fc}
+button:disabled{opacity:.35;cursor:default}
+button[aria-current=true]{background:#fff;color:#101115}
+button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#styles{display:flex;gap:2px}
+#styles:empty{display:none}
+#styles:not(:empty){padding-right:6px;border-right:1px solid #ffffff2e;margin-right:4px}
+#counter{font:500 12px/1 Menlo,monospace;white-space:pre}
+#time{position:fixed;z-index:4;bottom:0;left:0;height:3px;transform-origin:left;width:100%;background:#9af0db;mix-blend-mode:difference}
+@media(max-width:780px){#styles span,#play span{display:none}button{padding:0 4px;min-width:32px}footer{gap:0;bottom:6px}#styles:not(:empty){margin-right:2px;padding-right:2px}}
+@media(max-width:355px){button{min-width:28px}#counter{font-size:10px}}
+@page{size:16in 9in;margin:0}
+@media print{
+  html,body{width:16in;overflow:visible;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #screen{position:static;transform:none;zoom:.8}
+  section,section.on,section.old{display:block!important;position:relative;z-index:0;break-inside:avoid;break-after:page}
+  section:last-child{break-after:auto}
+  footer,#time,canvas{display:none!important}
+}
+@media print{
+  #screen{height:auto}
+  section{width:1920px;height:1080px}
+}
+button[hidden]{display:none}
+.focus{background:#131313;padding:180px 148px}
+.focus .en{color:#f2c689;letter-spacing:.24em}
+.focus h2{margin-top:94px;font-size:112px;line-height:1.23;letter-spacing:-.03em}
+.focus p{margin-top:61px;font-size:38px;line-height:1.55}
+.focus.magazine{background:#f3efe3;color:#181714}
+.focus.magazine b,.focus.magazine .en{color:#db3d17}
+.focus.tech{background:radial-gradient(ellipse at 85% 100%,#0b4795,#010816 70%)}
+.focus.tech b,.focus.tech .en{color:#85e5ff}
+.focus.bento{background:#e2d9ff;color:#241933;box-shadow:inset 0 0 0 54px #f6f5fa}
+.focus.bento b,.focus.bento .en{color:#663cd4}
+.focus.cinema{font-family:"Songti SC","STSong","SimSun",serif}
+.focus.cinema b{font-weight:400;color:#fad3a3}
+.focus .bg{opacity:.43}
+.focus.with-image h2,.focus.with-image p{max-width:1010px}
