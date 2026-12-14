@@ -1,19 +1,62 @@
 # html-ppt-generator
 
-把主题、提纲、文章或项目材料做成一套**有电影感的 HTML 演示**：浏览器直接打开、离线单文件、支持自动播放与手动翻页，需要时再导出 GIF、PNG、PDF 或整页图片型 PPTX。
+**用 AI 生成电影级 HTML PPT 演示。**
+
+把一个主题、一份提纲、一篇公众号文章或一堆项目材料交给 Agent，它产出一个浏览器直接打开就能讲的演示：自动播放、空格暂停、方向键翻页、F 全屏、手机滑动，从封面到落幕是一条完整的叙事线。四套风格模板任选，同一份内容还能一次出四种讲法；需要交付时再导出 GIF、PNG、PDF 或整页图片型 PPTX。
 
 这是一个 Agent Skill（`SKILL.md` + 模板 + 脚本），Claude Code / Codex / Cursor / Gemini CLI / WorkBuddy 等支持 skills 目录的客户端都能直接用。
 
-## 四种风格
+<p>
+<img alt="license" src="https://img.shields.io/badge/license-MIT-e8b45a">
+<img alt="node" src="https://img.shields.io/badge/node-18%2B-3fb98a">
+<img alt="styles" src="https://img.shields.io/badge/styles-4-7aa2ff">
+<img alt="offline" src="https://img.shields.io/badge/build-offline%20%C2%B7%20no%20npm-9aa3b2">
+</p>
 
-| 参数 | 风格 | 视觉与动效 | 适合 |
-| --- | --- | --- | --- |
-| `magazine` | 极简杂志风 | 米白纸面、朱红几何块、标题揭幕、纸张叠印 | 观点表达、编辑叙事 |
-| `tech` | 科技发布会风 | 深蓝近黑、冷光、双路汇流、波形 | 技术路径、架构与流程 |
-| `bento` | Bento Grid 卡片风 | 错峰翻入、指针点击、结果卡 | 操作演示、前后对比 |
-| `cinema` | 极简发布会风 | 光影慢推、双涟漪、远景收束 | 讲故事、开场与落幕 |
+## 效果展示
 
-一套内容可以同时出四种讲法：传 `all` 会生成四个独立文件，外加一个按顺序连播的合集。
+同一份内容《AI 时代程序员的归宿》，四种讲法。下面是真实录屏，点图进实况演示。
+
+<table>
+<tr>
+<td width="50%">
+<a href="https://275593469.github.io/html-ppt-generator/demo/magazine.html"><img src="docs/demo/gifs/magazine.gif" alt="极简杂志风"></a>
+<b>极简杂志风 <code>magazine</code></b><br>
+米白纸面、朱红几何块，标题揭幕与纸张叠印。适合观点表达、编辑叙事。
+</td>
+<td width="50%">
+<a href="https://275593469.github.io/html-ppt-generator/demo/tech.html"><img src="docs/demo/gifs/tech.gif" alt="科技发布会风"></a>
+<b>科技发布会风 <code>tech</code></b><br>
+深蓝近黑、冷光扫过，双路汇流与波形推进。适合技术路径、架构与流程。
+</td>
+</tr>
+<tr>
+<td width="50%">
+<a href="https://275593469.github.io/html-ppt-generator/demo/bento.html"><img src="docs/demo/gifs/bento.gif" alt="Bento Grid 卡片风"></a>
+<b>Bento Grid 卡片风 <code>bento</code></b><br>
+错峰翻入、指针点击、结果卡落位。适合操作演示、前后对比。
+</td>
+<td width="50%">
+<a href="https://275593469.github.io/html-ppt-generator/demo/cinema.html"><img src="docs/demo/gifs/cinema.gif" alt="极简发布会风"></a>
+<b>极简发布会风 <code>cinema</code></b><br>
+光影慢推、双涟漪、远景收束。适合讲故事、开场与落幕。
+</td>
+</tr>
+</table>
+
+## 在线体验
+
+不用装任何东西，直接看：
+
+**→ https://275593469.github.io/html-ppt-generator/**
+
+| 入口 | 说明 |
+| --- | --- |
+| [连播合集](https://275593469.github.io/html-ppt-generator/demo/showreel.html) | 四套风格 12 页顺序播放，适合一次性看全 |
+| [极简杂志风](https://275593469.github.io/html-ppt-generator/demo/magazine.html) | `magazine` |
+| [科技发布会风](https://275593469.github.io/html-ppt-generator/demo/tech.html) | `tech` |
+| [Bento Grid 卡片风](https://275593469.github.io/html-ppt-generator/demo/bento.html) | `bento` |
+| [极简发布会风](https://275593469.github.io/html-ppt-generator/demo/cinema.html) | `cinema` |
 
 ## 安装
 
@@ -33,7 +76,7 @@ ln -s ~/.agents/skills/html-ppt-generator ~/.claude/skills/html-ppt-generator
 
 装好后在对话里直接说「用 html-ppt-generator 把这份材料做成四套演示」，或显式调用 `$html-ppt-generator`。
 
-## 快速开始
+## 使用示例
 
 准备一份 `deck.json`（字段见 [`references/content.md`](references/content.md)，完整示例见 [`references/example.json`](references/example.json)）：
 
@@ -56,7 +99,7 @@ node "$S/scripts/build.cjs" deck.json output all
 
 单风格把 `all` 换成 `magazine`、`tech`、`bento` 或 `cinema`，多风格用逗号：`tech,bento`。重新生成同名产物加 `--replace`。
 
-复现示例：
+复现上面四张动图：
 
 ```bash
 node "$S/scripts/build.cjs" "$S/references/example.json" output all
@@ -97,12 +140,12 @@ GIF 另需支持 `palettegen` / `paletteuse` 的 FFmpeg（可选 Gifsicle 压缩
 │   ├── magazine|tech|bento|cinema.html   # 四套模板（含 CSS 与动效）
 │   ├── base.css  show.js                 # 公共样式与播放器
 │   └── *.webp                            # 内置示范主视觉
-└── scripts/
-    ├── build.cjs             # 按风格把 deck.json 渲染成离线 HTML
-    └── export.cjs            # 截帧校验，导出 PNG / PDF / PPTX / GIF
+├── scripts/
+│   ├── build.cjs             # 按风格把 deck.json 渲染成离线 HTML
+│   └── export.cjs            # 截帧校验，导出 PNG / PDF / PPTX / GIF
+├── docs/                     # GitHub Pages：在线体验页 + 四套实况演示 + 动图
+└── ci/build.yml.example      # 构建自检，复制到 .github/workflows/build.yml 即启用
 ```
-
-另附 `ci/build.yml.example`：GitHub Actions 构建自检，复制到 `.github/workflows/build.yml` 即启用。
 
 ## 构建自检
 
@@ -125,6 +168,12 @@ node "$S/scripts/build.cjs" "$S/references/example.json" /tmp/ppt-check all && l
 - 生成的 HTML 内嵌图片（base64），**单个文件即可分发**，不依赖构建产物目录。
 - 内置主视觉为示范素材，换主题请换成自己的图；不要沿用旧主题的图硬套新内容。
 - 模板以「复制并扩展」为原则修改：需要地图、交互图表等模板没有的页，在本项目里加，不要把这个项目的专用改动写回全局技能。
+
+## 项目署名
+
+**小程数字实验室** · Software · AI · Data · Visualization
+
+公众号同名「小程数字实验室」，持续折腾，持续记录。
 
 ## License
 
